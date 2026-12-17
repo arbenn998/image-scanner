@@ -1,0 +1,15 @@
+# Decisions
+
+Short notes on what we chose and why.
+
+## Phase 0 · Setup
+
+- **ESLint instead of Oxlint.** ESLint is the industry standard, with the most
+  documentation and help online. Oxlint is faster, but speed doesn't matter
+  for a project this size.
+- **Built by hand, step by step.** The code is written in VS Code with guided
+  explanations, so every part can be understood and explained, not just used.
+- **LF line endings via `.gitattributes`.** Keeps the Git history clean when
+  working on Windows.
+- **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Makes the
+  history easy to read and shows what each commit is for.
