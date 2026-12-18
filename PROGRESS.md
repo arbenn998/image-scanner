@@ -2,9 +2,9 @@
 
 ## Current status
 
-- **Phase:** 0 · Tools and setup
-- **Last finished step:** Phase 0, Step 4 (Git set up, first commits)
-- **Next step:** Phase 0, Step 5 (publish the repository to GitHub)
+- **Phase:** 0 · Tools and setup ✅ done
+- **Last finished step:** Phase 0, Step 5 (repository published to Github)
+- **Next step:** Phase 1, Step 1 (data types and the batch reducer)
 
 ## Done
 
@@ -12,6 +12,7 @@
 - **Step 2:** Project created with Vite (React + TypeScript template, ESLint).
 - **Step 3:** Demo content removed. Clean `App.tsx`, `index.css` and `index.html`.
 - **Step 4:** Git repository, `.gitattributes`, first commits.
+- **Step 5:** Repository published to Github(description, topics). Branch + PR workflow from Phase 1
 
 ## Notes and differences from the plan
 
