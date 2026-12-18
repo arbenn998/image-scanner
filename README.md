@@ -1,75 +1,35 @@
-# React + TypeScript + Vite
+# Image Scanner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A free document scanner that runs in the browser. Take a photo of a paper or import one,
+and the app finds the page edges, straightens it and lets you download it as a PDF or JPG.
 
-Currently, two official plugins are available:
+No ads, no account and no server: photos never leave your device.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Status:** work in progress. I'm building it step by step as a learning and portfolio
+project. See [PROGRESS.md](PROGRESS.md) for where it stands.
 
-## React Compiler
+## Planned features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Take a photo or import up to 5 images per scan
+- Automatic page edge detection with OpenCV.js, running in a Web Worker
+- Drag the 4 corners to correct the detection by hand
+- Perspective correction, so the photo looks like a real scan
+- Filters: original, grayscale, black and white
+- Export as PDF or JPG
+- Installable and usable offline (PWA)
 
-## Expanding the ESLint configuration
+## Tech
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React, TypeScript, Vite, OpenCV.js, pdf-lib, JSZip
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Run it locally
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Docs
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- [ARCHITECTURE.md](ARCHITECTURE.md): how the app is built
+- [DECISIONS.md](DECISIONS.md): what I chose and why
