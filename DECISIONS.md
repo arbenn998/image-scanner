@@ -13,3 +13,8 @@ Short notes on what we chose and why.
   working on Windows.
 - **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`…). Makes the
   history easy to read and shows what each commit is for.
+
+## Phase 1 · Batch and Input
+
+- **`previewUrl` stored on each page.** An `<img>` needs a URL, not a Blob. Creating the
+  URL once per page (and revoking it on delete) avoids leaking memory.
