@@ -21,3 +21,7 @@ Short notes on what we chose and why.
 - **Reducer in its own file (`batchReducer.ts`), separate from the React Context.**
   Plain TypeScript with no React, so it can be tested on its own.
 - **Vitest for unit tests.** Works with Vite's setup out of the box, no extra config.
+- **Context and `useBatch` in `batchContext.ts`, provider in `batchStore.tsx`.**
+  Fast refresh needs component files to export only components.
+- **Preview URLs are freed in the provider, not in the reducer.** Freeing memory is a
+  side effect, and a reducer should only calculate.

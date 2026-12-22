@@ -2,9 +2,9 @@
 
 ## Current status
 
-- **Phase:** 0 · Tools and setup ✅ done
-- **Last finished step:** Phase 1, Step 2
-- **Next step:** Phase 1, Step 3
+- **Phase:** 1 · Batch and input (in progress)
+- **Last finished step:** Phase 1, Step 3 (batch shared through React Context)
+- **Next step:** Phase 1, Step 4 (loading photos: `loadImage.ts`)
 
 ## Done
 
@@ -13,7 +13,9 @@
 - **Step 3:** Demo content removed. Clean `App.tsx`, `index.css` and `index.html`.
 - **Step 4:** Git repository, `.gitattributes`, first commits.
 - **Step 5:** Repository published to Github(description, topics). Branch + PR workflow from Phase 1
-- **Step 6:** The batch reducer (and your first tests)
+- **Step 6:** - **Phase 1, Step 1:** Data types (`types.ts`).
+- **Phase 1, Step 2:** Batch reducer with the 5-page limit, and its tests.
+- **Phase 1, Step 3:** Batch shared with all screens through React Context.
 
 ## Notes and differences from the plan
 
