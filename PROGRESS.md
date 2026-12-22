@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 0 · Tools and setup ✅ done
-- **Last finished step:** Phase 0, Step 5 (repository published to Github)
-- **Next step:** Phase 1, Step 1 (data types and the batch reducer)
+- **Last finished step:** Phase 1, Step 2
+- **Next step:** Phase 1, Step 3
 
 ## Done
 
@@ -13,6 +13,7 @@
 - **Step 3:** Demo content removed. Clean `App.tsx`, `index.css` and `index.html`.
 - **Step 4:** Git repository, `.gitattributes`, first commits.
 - **Step 5:** Repository published to Github(description, topics). Branch + PR workflow from Phase 1
+- **Step 6:** The batch reducer (and your first tests)
 
 ## Notes and differences from the plan
 

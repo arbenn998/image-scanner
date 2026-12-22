@@ -18,3 +18,6 @@ Short notes on what we chose and why.
 
 - **`previewUrl` stored on each page.** An `<img>` needs a URL, not a Blob. Creating the
   URL once per page (and revoking it on delete) avoids leaking memory.
+- **Reducer in its own file (`batchReducer.ts`), separate from the React Context.**
+  Plain TypeScript with no React, so it can be tested on its own.
+- **Vitest for unit tests.** Works with Vite's setup out of the box, no extra config.

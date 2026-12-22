@@ -81,7 +81,8 @@ doc-scanner/
     ├── App.tsx            ← decides which screen is shown
     ├── types.ts           ← the shapes of our data (see section 6)
     ├── state/
-    │   └── batchStore.tsx ← the "batch" (list of pages) and the actions that change it
+    │   ├── batchReducer.ts  ← the reducer: all batch changes + the 5-page limit (no React)
+    │   └── batchStore.tsx   ← React Context: lets every screen use the batch
     ├── screens/
     │   ├── HomeScreen.tsx     ← two big buttons: Take photo / Import images
     │   ├── BatchScreen.tsx    ← preview strip of pages, add/delete, go to scan
