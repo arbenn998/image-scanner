@@ -3,22 +3,25 @@
 ## Current status
 
 - **Phase:** 1 · Batch and input (in progress)
-- **Last finished step:** Phase 1, Step 3 (batch shared through React Context)
-- **Next step:** Phase 1, Step 4 (loading photos: `loadImage.ts`)
+- **Last finished:** Step 4 (calculate the smaller photo size)
+- **Next:** Step 5 (load a real photo: `loadImage.ts`)
 
-## Done
+## Phase 0 · Tools and setup ✅
 
-- **Step 1:** Node 24, npm 11 and Git 2.49 installed (Windows).
-- **Step 2:** Project created with Vite (React + TypeScript template, ESLint).
-- **Step 3:** Demo content removed. Clean `App.tsx`, `index.css` and `index.html`.
-- **Step 4:** Git repository, `.gitattributes`, first commits.
-- **Step 5:** Repository published to Github(description, topics). Branch + PR workflow from Phase 1
-- **Step 6:** - **Phase 1, Step 1:** Data types (`types.ts`).
-- **Phase 1, Step 2:** Batch reducer with the 5-page limit, and its tests.
-- **Phase 1, Step 3:** Batch shared with all screens through React Context.
+- [x] **Step 1:** Node, npm and Git installed
+- [x] **Step 2:** Project created with Vite (React + TypeScript)
+- [x] **Step 3:** Demo content removed
+- [x] **Step 4:** Git repository and first commits
+- [x] **Step 5:** Repository published to GitHub
 
-## Notes and differences from the plan
+## Phase 1 · Batch and input
 
-- The Vite template had `public/favicon.svg` and `public/icons.svg`. Both removed.
-- In VS Code, Ctrl+Shift+M is taken by another extension. Check problems with
-  View → Problems, `npm run lint` or `npm run build`.
+- [x] **Step 1:** Data types (`types.ts`)
+- [x] **Step 2:** Batch reducer with the 5-page limit, and its tests
+- [x] **Step 3:** Batch shared with all screens (React Context)
+- [x] **Step 4:** Photo size calculation (`geometry.ts`), and its tests
+- [ ] **Step 5:** Load a real photo (`loadImage.ts`)
+
+## Notes
+
+- Check for problems with `npm run lint` and `npm run build`.
