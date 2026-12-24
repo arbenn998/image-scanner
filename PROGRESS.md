@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 1 · Batch and input (in progress)
-- **Last finished:** Step 4 (calculate the smaller photo size)
-- **Next:** Step 5 (load a real photo: `loadImage.ts`)
+- **Last finished:** Step 5 (load a real photo)
+- **Next:** Step 6 (Home screen: take or import photos)
 
 ## Phase 0 · Tools and setup ✅
 
@@ -20,7 +20,8 @@
 - [x] **Step 2:** Batch reducer with the 5-page limit, and its tests
 - [x] **Step 3:** Batch shared with all screens (React Context)
 - [x] **Step 4:** Photo size calculation (`geometry.ts`), and its tests
-- [ ] **Step 5:** Load a real photo (`loadImage.ts`)
+- [x] **Step 5:** Load a real photo (`loadImage.ts`)
+- [ ] **Step 6:** Home screen with "Take photo" and "Import images"
 
 ## Notes
 
