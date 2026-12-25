@@ -1,8 +1,12 @@
+import { AddPhotos } from "./components/AddPhotos";
+// App is the top component of the whole app.
+
 function App() {
   return (
     <main className="app">
       <h1>Image Scanner</h1>
-      <p>Clearn start. Ready to build.</p>
+      <p>Take a photo of a paper, or import one. Up to 5 pages per scan.</p>
+      <AddPhotos />
     </main>
   );
 }

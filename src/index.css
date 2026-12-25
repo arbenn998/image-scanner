@@ -16,3 +16,49 @@ body {
   margin: 0 auto;
   padding: 16px;
 }
+
+/* ---- Add photos ---- */
+
+.add-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two columns, same width */
+  gap: 12px;
+}
+
+.big-button {
+  position: relative; /* keeps the hidden input inside the button */
+  padding: 32px 12px;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Hide the browser's own file input. The label around it is our button. */
+.big-button input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Show a ring when the button is reached with the Tab key. */
+.big-button:focus-within {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Grey when the input inside is disabled. */
+.big-button:has(input:disabled) {
+  background: #a1a1aa;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #78350f;
+}
