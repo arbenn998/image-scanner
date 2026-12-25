@@ -92,7 +92,7 @@ doc-scanner/
     ├── components/
     │   ├── PageThumbnail.tsx  ← small preview of one page
     │   ├── CornerEditor.tsx   ← image with 4 draggable corner handles
-    │   └── LimitMessage.tsx   ← "Maximum 5 images per scan" message
+    │   └── AddPhotos.tsx      ← "the two big buttons + the 5-page limit message
     ├── imaging/
     │   ├── loadImage.ts       ← reads a photo file, fixes rotation, shrinks if huge
     │   ├── scanner.worker.ts  ← the Web Worker: loads OpenCV and does the heavy work
