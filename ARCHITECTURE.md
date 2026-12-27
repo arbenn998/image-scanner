@@ -90,9 +90,10 @@ doc-scanner/
     │   ├── AdjustScreen.tsx   ← drag the 4 corners, pick a filter
     │   └── ExportScreen.tsx   ← choose PDF or JPG and download
     ├── components/
-    │   ├── PageThumbnail.tsx  ← small preview of one page
+    │   ├── PageThumbnail.tsx  ← small preview of one page, with a delete button
     │   ├── CornerEditor.tsx   ← image with 4 draggable corner handles
     │   └── AddPhotos.tsx      ← "the two big buttons + the 5-page limit message
+    │   └── PageList.tsx       ← all the pages of the batch
     ├── imaging/
     │   ├── loadImage.ts       ← reads a photo file, fixes rotation, shrinks if huge
     │   ├── scanner.worker.ts  ← the Web Worker: loads OpenCV and does the heavy work
@@ -120,10 +121,9 @@ and easy to explain.
      └──────(New batch)─────── ExportScreen ──► PDF or JPG/ZIP downloaded
 ```
 
-1. **HomeScreen:** two big buttons, **📷 Take photo** and **🖼️ Import images**.
-2. **BatchScreen:** shows all pages in the batch as small previews (thumbnails), with
-   delete buttons, a page counter ("3 / 5"), and buttons to add more. When there are 5 pages,
-   the add buttons are disabled.
+1. **Start screen (`App.tsx`):** two big buttons, **📷 Take photo** and **🖼️ Import images**,
+   and a page counter ("3 / 5"). At 5 pages, the buttons are disabled.
+2. **Same screen, below the buttons:** all pages as small previews, each with a delete button.
 3. **AdjustScreen:** for each page, shows the photo with 4 corner handles placed automatically.
    The user can drag them if they're wrong, then pick a filter: **Original / Grayscale / B&W**.
 4. **ExportScreen:** **Download PDF** (all pages in one file) or **Download JPG**

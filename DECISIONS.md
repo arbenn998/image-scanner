@@ -27,3 +27,5 @@ Short notes on what we chose and why.
   side effect, and a reducer should only calculate.
 - **The add buttons are their own component (`AddPhotos.tsx`).** Two screens need them,
   so they are written once. The limit message is part of it.
+- **One start screen, not two.** The buttons and the previews are on the same screen, so
+  the user sees everything at once.

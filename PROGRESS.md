@@ -22,7 +22,8 @@
 - [x] **Step 4:** Photo size calculation (`geometry.ts`), and its tests
 - [x] **Step 5:** Load a real photo (`loadImage.ts`)
 - [x] **Step 6:** Home screen with "Take photo" and "Import images"
-- [ ] **Step 7:** Show the photos as small previews, with delete buttons
+- [x] **Step 7:** Show the photos as small previews, with delete buttons
+- [ ] **Step 8:** Pull Request to `main`
 
 ## Notes
 
