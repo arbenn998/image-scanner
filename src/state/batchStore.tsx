@@ -1,6 +1,6 @@
 import { useReducer } from "react";
 import type { ReactNode } from "react";
-import type { Page } from "../types";
+import type { Corners, Page } from "../types";
 import { BatchContext } from "./batchContext";
 import { batchReducer, emptyBatch } from "./batchReducer";
 
@@ -20,6 +20,10 @@ export function BatchProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "DELETE_PAGE", id });
   }
 
+  function setCorners(id: string, corners: Corners) {
+    dispatch({ type: "SET_CORNERS", id, corners });
+  }
+
   function resetBatch() {
     // Every page is going away, so free every URL.
     batch.pages.forEach((page) => URL.revokeObjectURL(page.previewUrl));
@@ -27,7 +31,9 @@ export function BatchProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <BatchContext value={{ batch, addPages, deletePage, resetBatch }}>
+    <BatchContext
+      value={{ batch, addPages, deletePage, setCorners, resetBatch }}
+    >
       {children}
     </BatchContext>
   );

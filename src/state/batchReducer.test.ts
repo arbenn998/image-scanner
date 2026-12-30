@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { batchReducer, emptyBatch, MAX_PAGES, roomLeft } from "./batchReducer";
-import type { Batch, Page } from "../types";
+import type { Batch, Corners, Page } from "../types";
 
 function makePage(id: string): Page {
   return {
@@ -21,6 +21,14 @@ function makePages(count: number, prefix: string): Page[] {
     makePage(`${prefix}-${index + 1}`),
   );
 }
+
+/** Four corners to test with. The exact numbers don't matter. */
+const testCorners: Corners = [
+  { x: 10, y: 10 },
+  { x: 90, y: 10 },
+  { x: 90, y: 90 },
+  { x: 10, y: 90 },
+];
 
 // ---- The tests ----
 
@@ -81,6 +89,30 @@ describe("batchReducer", () => {
     const result = batchReducer(batch, { type: "DELETE_PAGE", id: "a-2" });
 
     expect(result.pages.map((page) => page.id)).toEqual(["a-1", "a-3"]);
+  });
+
+  it("sets the corners of one page and leaves the others alone", () => {
+    const batch: Batch = { pages: makePages(3, "a") };
+    const result = batchReducer(batch, {
+      type: "SET_CORNERS",
+      id: "a-2",
+      corners: testCorners,
+    });
+
+    expect(result.pages[0].corners).toBeNull();
+    expect(result.pages[1].corners).toEqual(testCorners);
+    expect(result.pages[2].corners).toBeNull();
+  });
+
+  it("does not change the old page when corners are set", () => {
+    const batch: Batch = { pages: makePages(1, "a") };
+    batchReducer(batch, {
+      type: "SET_CORNERS",
+      id: "a-1",
+      corners: testCorners,
+    });
+
+    expect(batch.pages[0].corners).toBeNull(); // the COPY got the corners
   });
 
   it("resets to an empty batch", () => {

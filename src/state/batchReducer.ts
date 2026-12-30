@@ -1,4 +1,4 @@
-import type { Batch, Page } from "../types";
+import type { Batch, Corners, Page } from "../types";
 
 /** The most pages one batch can hold. Change it here and the whole app follows. */
 export const MAX_PAGES = 5;
@@ -8,6 +8,7 @@ export const MAX_PAGES = 5;
 export type BatchAction =
   | { type: "ADD_PAGES"; pages: Page[] }
   | { type: "DELETE_PAGE"; id: string }
+  | { type: "SET_CORNERS"; id: string; corners: Corners }
   | { type: "RESET" };
 
 /** What the batch looks like at the start and after a reset. */
@@ -29,6 +30,15 @@ export function batchReducer(batch: Batch, action: BatchAction): Batch {
     case "DELETE_PAGE":
       // Keep every page EXCEPT the one with this id.
       return { pages: batch.pages.filter((page) => page.id !== action.id) };
+
+    case "SET_CORNERS":
+      // Go through all pages. Copy the one with this id and give the copy its
+      // new corners. Every other page stays exactly as it is.
+      return {
+        pages: batch.pages.map((page) =>
+          page.id === action.id ? { ...page, corners: action.corners } : page,
+        ),
+      };
 
     case "RESET":
       return emptyBatch;

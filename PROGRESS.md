@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 2 · Manual scan
-- **Last finished:** Phase 2, Step 1 (starting corners)
-- **Next:** Phase 2, Step 2 (remember the corners of each page)
+- **Last finished:** Phase 2, Step 2 (remember the corners of each page)
+- **Next:** Phase 2, Step 3 (open one page on its own screen)
 
 ## Phase 0 · Tools and setup ✅
 

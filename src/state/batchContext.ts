@@ -1,11 +1,12 @@
 import { createContext, useContext } from "react";
-import type { Batch, Page } from "../types";
+import type { Batch, Corners, Page } from "../types";
 
-/** Everything a screen gets when it connects: the data + 3 functions. */
+/** Everything a screen gets when it connects: the data + 4 functions. */
 export type BatchStore = {
   batch: Batch;
   addPages: (pages: Page[]) => void;
   deletePage: (id: string) => void;
+  setCorners: (id: string, corners: Corners) => void;
   resetBatch: () => void;
 };
 
