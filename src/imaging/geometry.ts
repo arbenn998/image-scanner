@@ -1,3 +1,5 @@
+import type { Corners } from "../types";
+
 /** The size of an image, in pixels. */
 export type Size = {
   width: number;
@@ -24,4 +26,27 @@ export function shrinkSize(size: Size): Size {
     width: Math.round(size.width * scale),
     height: Math.round(size.height * scale),
   };
+}
+
+/** How far the starting corners sit from the photo's border: 0.1 means 10%. */
+const CORNER_INSET = 0.1;
+
+/** Gives the 4 corners a photo starts with, before the user drags them. */
+export function startingCorners(size: Size): Corners {
+  // Example: a photo 1000 wide and 800 high gives insetX = 100 and insetY = 80.
+  const insetX = Math.round(size.width * CORNER_INSET);
+  const insetY = Math.round(size.height * CORNER_INSET);
+
+  const left = insetX;
+  const right = size.width - insetX;
+  const top = insetY;
+  const bottom = size.height - insetY;
+
+  // The order matters: clockwise, starting at the top left.
+  return [
+    { x: left, y: top },
+    { x: right, y: top },
+    { x: right, y: bottom },
+    { x: left, y: bottom },
+  ];
 }
