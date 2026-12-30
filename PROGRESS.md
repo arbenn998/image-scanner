@@ -2,9 +2,9 @@
 
 ## Current status
 
-- **Phase:** 1 · Batch and input ✅ done
-- **Last finished:** Phase 1, Step 8 (Pull Request to `main`)
-- **Next:** Phase 2, Step 1 (manual scan: show a photo with 4 corners to drag)
+- **Phase:** 2 · Manual scan
+- **Last finished:** Phase 2, Step 1 (starting corners)
+- **Next:** Phase 2, Step 2 (remember the corners of each page)
 
 ## Phase 0 · Tools and setup ✅
 
@@ -24,6 +24,18 @@
 - [x] **Step 6:** Home screen with "Take photo" and "Import images"
 - [x] **Step 7:** Show the photos as small previews, with delete buttons
 - [x] **Step 8:** Pull Request to `main`
+
+## Phase 2 · Manual Scan
+
+- [x] **Step 1:** Calculate where the 4 corners start (`geometry.ts`), and its tests
+- [ ] **Step 2:** Remember the corners of each page (reducer), and its tests
+- [ ] **Step 3:** Open one page on its own screen (`AdjustScreen.tsx`)
+- [ ] **Step 4:** Draw the 4 corners on the photo (`CornerEditor.tsx`)
+- [ ] **Step 5:** Drag the corners
+- [ ] **Step 6:** Create the Web Worker and send it a first message
+- [ ] **Step 7:** Load OpenCV inside the worker
+- [ ] **Step 8:** Straighten the page and show the result
+- [ ] **Step 9:** Pull Request to `main`
 
 ## Notes
 
