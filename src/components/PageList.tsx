@@ -3,7 +3,12 @@
 import { useBatch } from "../state/batchContext";
 import { PageThumbnail } from "./PageThumbnail";
 
-export function PageList() {
+// What this component needs to receive.
+type PageListProps = {
+  onOpenPage: (id: string) => void;
+};
+
+export function PageList({ onOpenPage }: PageListProps) {
   // The "box of photos", and the function that throws one away.
   const { batch, deletePage } = useBatch();
 
@@ -14,6 +19,7 @@ export function PageList() {
           key={page.id}
           page={page}
           pageNumber={index + 1}
+          onOpen={() => onOpenPage(page.id)}
           onDelete={() => deletePage(page.id)}
         />
       ))}

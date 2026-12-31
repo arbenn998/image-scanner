@@ -102,3 +102,35 @@ body {
   font: inherit;
   cursor: pointer;
 }
+
+/* The photo is a button: tap it to open the page. */
+.thumbnail-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.thumbnail-open:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: -3px; /* draw the line inside, so it isn't cut off */
+}
+
+/* ---- Adjust screen ---- */
+
+.back-button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e4e4e7;
+  color: #18181b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.adjust-photo {
+  display: block;
+  width: 100%;
+  height: auto; /* keeps the shape of the photo */
+}
