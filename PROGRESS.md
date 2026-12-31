@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 2 · Manual scan
-- **Last finished:** Phase 2, Step 3 (open one page on its own screen)
-- **Next:** Phase 2, Step 4 (draw the 4 corners on the photo)
+- **Last finished:** Phase 2, Step 4 (draw the 4 corners on the photo)
+- **Next:** Phase 2, Step 5 (drag the corners)
 
 ## Phase 0 · Tools and setup ✅
 
@@ -30,7 +30,7 @@
 - [x] **Step 1:** Calculate where the 4 corners start (`geometry.ts`), and its tests
 - [x] **Step 2:** Remember the corners of each page (reducer), and its tests
 - [x] **Step 3:** Open one page on its own screen (`AdjustScreen.tsx`)
-- [ ] **Step 4:** Draw the 4 corners on the photo (`CornerEditor.tsx`)
+- [x] **Step 4:** Draw the 4 corners on the photo (`CornerEditor.tsx`)
 - [ ] **Step 5:** Drag the corners
 - [ ] **Step 6:** Create the Web Worker and send it a first message
 - [ ] **Step 7:** Load OpenCV inside the worker

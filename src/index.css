@@ -134,3 +134,33 @@ body {
   width: 100%;
   height: auto; /* keeps the shape of the photo */
 }
+
+/* ---- Corner editor ---- */
+
+.corner-editor {
+  position: relative; /* the shape and the handles are placed inside this box */
+}
+
+.corner-outline {
+  position: absolute;
+  inset: 0; /* stretch over the whole photo */
+  width: 100%;
+  height: 100%;
+}
+
+.corner-outline polygon {
+  fill: rgb(29 78 216 / 15%); /* see-through blue */
+  stroke: #1d4ed8;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke; /* same line thickness on every photo */
+}
+
+.corner-handle {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 3px solid #1d4ed8;
+  border-radius: 50%; /* makes it round */
+  background: rgb(255 255 255 / 50%);
+  transform: translate(-50%, -50%); /* put its middle on the corner */
+}

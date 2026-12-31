@@ -1,4 +1,6 @@
-// Shows ONE page, big, on its own screen. Later, the corners go here.
+// Shows ONE page, big, on its own screen, with its 4 corners.
+import { CornerEditor } from "../components/CornerEditor";
+import { startingCorners } from "../imaging/geometry";
 import type { Page } from "../types";
 
 // What this component needs to receive.
@@ -8,6 +10,8 @@ type AdjustScreenProps = {
 };
 
 export function AdjustScreen({ page, onBack }: AdjustScreenProps) {
+  // Use the corners the page already has. None yet? Use the starting corners.
+  const corners = page.corners ?? startingCorners(page);
   return (
     <main className="app">
       <button type="button" className="back-button" onClick={onBack}>
@@ -16,7 +20,7 @@ export function AdjustScreen({ page, onBack }: AdjustScreenProps) {
 
       <h1>Adjust page</h1>
 
-      <img className="adjust-photo" src={page.previewUrl} alt="The open page" />
+      <CornerEditor page={page} corners={corners} />
     </main>
   );
 }
