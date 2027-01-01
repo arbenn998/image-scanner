@@ -21,3 +21,9 @@ export type Page = {
 export type Batch = {
   pages: Page[];
 };
+
+/** A message from the app to the Web Worker. */
+export type ScannerRequest = { type: "PREPARE" };
+
+/** A message from the Web Worker back to the app. */
+export type ScannerAnswer = { type: "READY" };
