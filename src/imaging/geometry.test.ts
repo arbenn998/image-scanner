@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { screenToPhoto, shrinkSize, startingCorners } from "./geometry";
+import {
+  screenToPhoto,
+  shrinkSize,
+  startingCorners,
+  straightSize,
+} from "./geometry";
 
 describe("shrinkSize", () => {
   it("shrinks a big landscape photo", () => {
@@ -58,5 +63,50 @@ describe("screenToPhoto", () => {
   it("stays at the bottom right when the pointer goes past it", () => {
     const result = screenToPhoto({ x: 900, y: 900 }, box, photo);
     expect(result).toEqual({ x: 1000, y: 800 });
+  });
+});
+
+describe("straightSize", () => {
+  it("gives the same size when the paper is already straight", () => {
+    const result = straightSize([
+      { x: 100, y: 100 }, // top left
+      { x: 500, y: 100 }, // top right
+      { x: 500, y: 700 }, // bottom right
+      { x: 100, y: 700 }, // bottom left
+    ]);
+    expect(result).toEqual({ width: 400, height: 600 });
+  });
+
+  it("uses the bottom and right edges when they are longer", () => {
+    // top = 400, right = 600, bottom = 500, left = 300
+    const result = straightSize([
+      { x: 100, y: 100 },
+      { x: 500, y: 100 },
+      { x: 500, y: 700 },
+      { x: 100, y: 400 },
+    ]);
+    expect(result).toEqual({ width: 500, height: 600 });
+  });
+
+  it("uses the top and left edges when they are longer", () => {
+    // top = 500, right = 300, bottom = 400, left = 600
+    const result = straightSize([
+      { x: 100, y: 100 },
+      { x: 500, y: 400 },
+      { x: 500, y: 700 },
+      { x: 100, y: 700 },
+    ]);
+    expect(result).toEqual({ width: 500, height: 600 });
+  });
+
+  it("gives whole pixels", () => {
+    // Every edge is 14.142... pixels long.
+    const result = straightSize([
+      { x: 10, y: 0 },
+      { x: 20, y: 10 },
+      { x: 10, y: 20 },
+      { x: 0, y: 10 },
+    ]);
+    expect(result).toEqual({ width: 14, height: 14 });
   });
 });

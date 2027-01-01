@@ -79,3 +79,25 @@ export function screenToPhoto(
 function keepBetween0And1(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
+
+/** Gives the size of the straight page, calculated from its 4 corners. */
+export function straightSize(corners: Corners): Size {
+  const [topLeft, topRight, bottomRight, bottomLeft] = corners;
+
+  // Measure the 4 edges of the paper.
+  const top = distance(topLeft, topRight);
+  const right = distance(topRight, bottomRight);
+  const bottom = distance(bottomRight, bottomLeft);
+  const left = distance(bottomLeft, topLeft);
+
+  // Opposite edges can have different lengths. Keep the longer one.
+  return {
+    width: Math.round(Math.max(top, bottom)),
+    height: Math.round(Math.max(left, right)),
+  };
+}
+
+/** Measures the straight line between two points, in pixels. */
+function distance(a: Point, b: Point): number {
+  return Math.hypot(b.x - a.x, b.y - a.y);
+}

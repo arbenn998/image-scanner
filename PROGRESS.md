@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 2 · Manual scan
-- **Last finished:** Phase 2, Step 7 (load OpenCV inside the worker)
-- **Next:** Phase 2, Step 8 (calculate the size of the straight page)
+- **Last finished:** Phase 2, Step 8 (calculate the size of the straight page)
+- **Next:** Phase 2, Step 9 (straighten the page inside the worker)
 
 ## Phase 0 · Tools and setup ✅
 
