@@ -13,7 +13,7 @@ export function CornerEditor({ page, corners }: CornerEditorProps) {
   const outline = corners.map((corner) => `${corner.x},${corner.y}`).join(" ");
   return (
     <div className="corner-editor">
-      <img className="adjus-photo" src={page.previewUrl} alt="The open page" />
+      <img className="adjust-photo" src={page.previewUrl} alt="The open page" />
       {/* The blue shape between the 4 corners. */}
       <svg
         className="corner-outline"
