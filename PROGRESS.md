@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 2 · Manual scan
-- **Last finished:** Phase 2, Step 6 (create the Web Worker and send it a first message)
-- **Next:** Phase 2, Step 6 (load OpenCV inside the worker)
+- **Last finished:** Phase 2, Step 7 (load OpenCV inside the worker)
+- **Next:** Phase 2, Step 8 (straighten the page and show the result)
 
 ## Phase 0 · Tools and setup ✅
 

@@ -74,7 +74,6 @@ doc-scanner/
 ├── CLAUDE.md              ← rules for Claude Code (see section 13)
 ├── DECISIONS.md           ← short notes: "we chose X because Y"
 ├── public/
-│   ├── opencv/opencv.js   ← OpenCV file, stored inside the app so it works offline
 │   └── icons/             ← app icons for the home screen
 └── src/
     ├── main.tsx           ← the entry point: the first file that runs, it starts React
@@ -280,9 +279,10 @@ Inside, each message has an `id` so the answer can be matched to the right quest
 
 ### Loading OpenCV
 
-`opencv.js` is about 8 MB. It is **stored in the app** (`public/opencv/`), loaded **once,
-inside the worker**, when the app starts. While it loads, show a small "Preparing scanner…" text.
-Because it's stored in the app and cached by the PWA, it works offline after the first visit.
+OpenCV is installed with npm (`@techstark/opencv-js`). Vite packs it **into the worker file**
+(about 15 MB, about 4 MB compressed). It is loaded **once**, when the app starts. While it
+loads, show a small "Preparing scanner…" text. Because it is part of the app, the PWA can
+store it, so it works offline after the first visit.
 
 ---
 

@@ -29,3 +29,9 @@ Short notes on what we chose and why.
   so they are written once. The limit message is part of it.
 - **One start screen, not two.** The buttons and the previews are on the same screen, so
   the user sees everything at once.
+
+## Phase 2 · Manual Scan
+
+- **OpenCV installed with npm, not copied into `public/`.** Git stays small, the version is
+  written in `package.json`, and TypeScript knows its functions. It is still part of the app.
+- **Exact OpenCV version (`--save-exact`).** An automatic update could break the scanner.
