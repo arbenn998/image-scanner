@@ -4,7 +4,7 @@
 
 - **Phase:** 2 · Manual scan
 - **Last finished:** Phase 2, Step 7 (load OpenCV inside the worker)
-- **Next:** Phase 2, Step 8 (straighten the page and show the result)
+- **Next:** Phase 2, Step 8 (calculate the size of the straight page)
 
 ## Phase 0 · Tools and setup ✅
 
@@ -33,9 +33,12 @@
 - [x] **Step 4:** Draw the 4 corners on the photo (`CornerEditor.tsx`)
 - [x] **Step 5:** Drag the corners
 - [x] **Step 6:** Create the Web Worker and send it a first message
-- [ ] **Step 7:** Load OpenCV inside the worker
-- [ ] **Step 8:** Straighten the page and show the result
-- [ ] **Step 9:** Pull Request to `main`
+- [x] **Step 7:** Load OpenCV inside the worker
+- [ ] **Step 8:** Calculate the size of the straight page (`geometry.ts`), and its tests
+- [ ] **Step 9:** Straighten the page inside the worker
+- [ ] **Step 10:** Add a "Straighten" button and show the result
+- [ ] **Step 11:** Show a message if OpenCV can't be loaded
+- [ ] **Step 12:** Pull Request to `main`
 
 ## Notes
 
