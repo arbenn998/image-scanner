@@ -97,6 +97,7 @@ doc-scanner/
     │   ├── loadImage.ts       ← reads a photo file, fixes rotation, shrinks if huge
     │   ├── scanner.worker.ts  ← the Web Worker: loads OpenCV and does the heavy work
     │   ├── scannerClient.ts   ← simple functions the screens call to talk to the worker
+    │   ├── straighten.ts      ← cuts out the paper and makes it straight (OpenCV)
     │   └── geometry.ts        ← math helpers: order corners, scale corners, page size
     └── export/
         ├── toPdf.ts           ← pages → one PDF file

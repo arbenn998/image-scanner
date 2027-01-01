@@ -34,11 +34,12 @@
 - [x] **Step 5:** Drag the corners
 - [x] **Step 6:** Create the Web Worker and send it a first message
 - [x] **Step 7:** Load OpenCV inside the worker
-- [ ] **Step 8:** Calculate the size of the straight page (`geometry.ts`), and its tests
-- [ ] **Step 9:** Straighten the page inside the worker
-- [ ] **Step 10:** Add a "Straighten" button and show the result
-- [ ] **Step 11:** Show a message if OpenCV can't be loaded
-- [ ] **Step 12:** Pull Request to `main`
+- [x] **Step 8:** Calculate the size of the straight page (`geometry.ts`), and its tests
+- [ ] **Step 9:** Straighten the page with OpenCV (`straighten.ts`), and its test
+- [ ] **Step 10:** Let the worker straighten the page
+- [ ] **Step 11:** Add a "Straighten" button and show the result
+- [ ] **Step 12:** Show a message if OpenCV can't be loaded
+- [ ] **Step 13:** Pull Request to `main`
 
 ## Notes
 

@@ -35,3 +35,5 @@ Short notes on what we chose and why.
 - **OpenCV installed with npm, not copied into `public/`.** Git stays small, the version is
   written in `package.json`, and TypeScript knows its functions. It is still part of the app.
 - **Exact OpenCV version (`--save-exact`).** An automatic update could break the scanner.
+- **The corners are sorted in Phase 3, not now.** The handles already start in the right
+  order. Sorting is needed when OpenCV finds the corners itself, in any order.
