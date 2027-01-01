@@ -50,7 +50,7 @@ describe("screenToPhoto", () => {
     expect(result).toEqual({ x: 500, y: 200 });
   });
 
-  it("statys at the top left when the pointer goes past it", () => {
+  it("stays at the top left when the pointer goes past it", () => {
     const result = screenToPhoto({ x: 0, y: 0 }, box, photo);
     expect(result).toEqual({ x: 0, y: 0 });
   });
