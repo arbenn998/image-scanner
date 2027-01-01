@@ -1,4 +1,4 @@
-import type { Corners } from "../types";
+import type { Corners, Point } from "../types";
 
 /** The size of an image, in pixels. */
 export type Size = {
@@ -49,4 +49,33 @@ export function startingCorners(size: Size): Corners {
     { x: right, y: bottom },
     { x: left, y: bottom },
   ];
+}
+
+/** Where the photo is on the screen, and how big it looks there. */
+type ScreenBox = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+/** Turns a place on the screen into a place on the photo, in photo pixels. */
+export function screenToPhoto(
+  pointer: Point,
+  box: ScreenBox,
+  photo: Size,
+): Point {
+  // How far along the photo is the pointer? 0 = left/top, 1 = right/bottom.
+  const partX = (pointer.x - box.left) / box.width;
+  const partY = (pointer.y - box.top) / box.height;
+
+  return {
+    x: Math.round(keepBetween0And1(partX) * photo.width),
+    y: Math.round(keepBetween0And1(partY) * photo.height),
+  };
+}
+
+/** Stops a number from going below 0 or above 1. */
+function keepBetween0And1(value: number): number {
+  return Math.min(1, Math.max(0, value));
 }

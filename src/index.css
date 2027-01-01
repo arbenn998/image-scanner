@@ -163,4 +163,6 @@ body {
   border-radius: 50%; /* makes it round */
   background: rgb(255 255 255 / 50%);
   transform: translate(-50%, -50%); /* put its middle on the corner */
+  cursor: grab;
+  touch-action: none; /* a finger moves the handle, it doesn't scroll the page */
 }

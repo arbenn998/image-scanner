@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { shrinkSize, startingCorners } from "./geometry";
+import { screenToPhoto, shrinkSize, startingCorners } from "./geometry";
 
 describe("shrinkSize", () => {
   it("shrinks a big landscape photo", () => {
@@ -37,5 +37,26 @@ describe("startingCorners", () => {
       { x: 1200, y: 699 },
       { x: 133, y: 699 },
     ]);
+  });
+});
+
+describe("screenToPhoto", () => {
+  // The photo is 1000 x 800, but it looks 500 x 400 on the screen.
+  const photo = { width: 1000, height: 800 };
+  const box = { left: 20, top: 100, width: 500, height: 400 };
+
+  it("turns a place on the screen into a place on the photo", () => {
+    const result = screenToPhoto({ x: 270, y: 200 }, box, photo);
+    expect(result).toEqual({ x: 500, y: 200 });
+  });
+
+  it("statys at the top left when the pointer goes past it", () => {
+    const result = screenToPhoto({ x: 0, y: 0 }, box, photo);
+    expect(result).toEqual({ x: 0, y: 0 });
+  });
+
+  it("stays at the bottom right when the pointer goes past it", () => {
+    const result = screenToPhoto({ x: 900, y: 900 }, box, photo);
+    expect(result).toEqual({ x: 1000, y: 800 });
   });
 });
