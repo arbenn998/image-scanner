@@ -23,7 +23,11 @@ export type Batch = {
 };
 
 /** A message from the app to the Web Worker. */
-export type ScannerRequest = { type: "PREPARE" };
+export type ScannerRequest =
+  | { type: "PREPARE" }
+  | { type: "SCAN"; id: number; photo: Blob; corners: Corners };
 
 /** A message from the Web Worker back to the app. */
-export type ScannerAnswer = { type: "READY" };
+export type ScannerAnswer =
+  | { type: "READY" }
+  | { type: "SCANNED"; id: number; page: Blob };

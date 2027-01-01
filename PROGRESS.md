@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 2 · Manual scan
-- **Last finished:** Phase 2, Step 9 (straighten the page inside the worker)
-- **Next:** Phase 2, Step 10 (let the worker straighten the page)
+- **Last finished:** Phase 2, Step 10 (let the worker straighten the page)
+- **Next:** Phase 2, Step 11 (add a "Straighten" button and show the result)
 
 ## Phase 0 · Tools and setup ✅
 
@@ -36,7 +36,7 @@
 - [x] **Step 7:** Load OpenCV inside the worker
 - [x] **Step 8:** Calculate the size of the straight page (`geometry.ts`), and its tests
 - [x] **Step 9:** Straighten the page with OpenCV (`straighten.ts`), and its test
-- [ ] **Step 10:** Let the worker straighten the page
+- [x] **Step 10:** Let the worker straighten the page
 - [ ] **Step 11:** Add a "Straighten" button and show the result
 - [ ] **Step 12:** Show a message if OpenCV can't be loaded
 - [ ] **Step 13:** Pull Request to `main`
